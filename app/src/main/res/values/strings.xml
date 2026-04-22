@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Health Tracker</string>
+    <string name="daily_inspiration">Daily Inspiration</string>
+    <string name="loading_tip">Loading your daily wellness tip...</string>
+    <string name="log_activity">Log Your Activity</string>
+    <string name="water">Water</string>
+    <string name="break_label">Break</string>
+    <string name="stretch">Stretch</string>
+    <string name="today_stats">Today\'s Stats</string>
+    <string name="progress">Progress</string>
+    <string name="history">History</string>
+    <string name="settings">Settings</string>
+</resources>
