@@ -91,6 +91,24 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Stress Relief"/>
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipQuick"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Quick"/>
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipPosture"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Posture"/>
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipRecovery"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Recovery"/>
                 </com.google.android.material.chip.ChipGroup>
             </HorizontalScrollView>
         </LinearLayout>

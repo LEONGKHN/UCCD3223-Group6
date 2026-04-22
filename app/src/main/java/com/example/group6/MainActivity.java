@@ -4,6 +4,7 @@ import android.Manifest;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.widget.Button;
@@ -98,6 +99,12 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btnGoToSettings).setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
         findViewById(R.id.btnWorkoutHub).setOnClickListener(v -> startActivity(new Intent(this, WorkoutActivity.class)));
         findViewById(R.id.btnGoToProfile).setOnClickListener(v -> startActivity(new Intent(this, ProfileActivity.class)));
+
+        // AI Chatbot Logic: Link to external browser
+        findViewById(R.id.fabAIChat).setOnClickListener(v -> {
+            Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://chatgpt.com/"));
+            startActivity(browserIntent);
+        });
 
         updateSummary();
         loadWellnessTip();

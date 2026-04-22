@@ -35,11 +35,12 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.ViewHold
         holder.tvDate.setText(log.getLogDate());
         holder.tvTime.setText(log.getLogTime());
 
-        String emoji = "❓";
+        String emoji = "🏋️"; // Default to workout emoji for any workout routines
         switch (log.getActivityType()) {
             case "Water": emoji = "💧"; break;
             case "Break": emoji = "☕"; break;
             case "Stretch": emoji = "🧘"; break;
+            case "Workout": emoji = "🏋️"; break;
         }
         holder.tvEmoji.setText(emoji);
     }

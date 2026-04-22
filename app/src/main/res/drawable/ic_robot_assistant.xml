@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <!-- Body -->
+    <path
+        android:fillColor="#E0E0E0"
+        android:pathData="M512,480c-150,0 -240,100 -240,250c0,120 100,200 240,200s240,-80 240,-200C752,580 662,480 512,480z"/>
+    <!-- Head -->
+    <path
+        android:fillColor="#F5F5F5"
+        android:pathData="M512,120c-200,0 -280,80 -280,200s80,180 280,180s280,-60 280,-180S712,120 512,120z"/>
+    <!-- Face Screen -->
+    <path
+        android:fillColor="#263238"
+        android:pathData="M512,180c-150,0 -200,50 -200,130s50,110 200,110s200,-30 200,-110S662,180 512,180z"/>
+    <!-- Eyes -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M400,280c-20,0 -30,15 -30,30s10,30 30,30s30,-15 30,-30S420,280 400,280zM624,280c-20,0 -30,15 -30,30s10,30 30,30s30,-15 30,-30S644,280 624,280z"/>
+    <!-- Mouth -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M512,380c-20,0 -40,5 -40,15s20,15 40,15s40,-5 40,-15S532,380 512,380z"/>
+    <!-- Arms -->
+    <path
+        android:fillColor="#E0E0E0"
+        android:pathData="M230,550c-40,20 -60,100 -40,180s80,100 100,60s0,-200 -60,-240zM794,550c40,20 60,100 40,180s-80,100 -100,60s0,-200 60,-240z"/>
+</vector>
