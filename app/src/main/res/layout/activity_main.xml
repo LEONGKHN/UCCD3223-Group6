@@ -150,7 +150,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Workout of the Day (NEW) -->
+            <!-- Workout of the Day -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

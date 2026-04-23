@@ -1,18 +1,15 @@
 package com.example.group6;
 
 import android.Manifest;
-import android.animation.Animator;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.OvershootInterpolator;
 import android.widget.Button;
@@ -30,6 +27,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.group6.activities.AIChatActivity;
 import com.example.group6.activities.HistoryActivity;
 import com.example.group6.activities.ProfileActivity;
 import com.example.group6.activities.ProgressActivity;
@@ -42,7 +40,6 @@ import com.example.group6.models.Workout;
 import com.example.group6.network.ApiService;
 import com.example.group6.network.RetrofitClient;
 import com.example.group6.network.TipResponse;
-import com.google.android.material.card.MaterialCardView;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -68,6 +65,7 @@ public class MainActivity extends AppCompatActivity {
     private SharedPreferences sharedPreferences;
     private String currentUsername;
     private Workout suggestedWorkout;
+    private boolean goalCelebratedToday = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -118,9 +116,9 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btnWorkoutHub).setOnClickListener(v -> startActivity(new Intent(this, WorkoutActivity.class)));
         findViewById(R.id.btnGoToProfile).setOnClickListener(v -> startActivity(new Intent(this, ProfileActivity.class)));
 
+        // FIXED: Launch internal AI Chat activity instead of external browser
         findViewById(R.id.fabAIChat).setOnClickListener(v -> {
-            Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://chatgpt.com/"));
-            startActivity(browserIntent);
+            startActivity(new Intent(MainActivity.this, AIChatActivity.class));
         });
 
         findViewById(R.id.cardWorkoutOfTheDay).setOnClickListener(v -> {
@@ -135,39 +133,24 @@ public class MainActivity extends AppCompatActivity {
         updateSummary();
         loadWellnessTip();
         checkPermissions();
-        
-        // Initial random suggestion
+
         handleMoodRecommendation("Happy");
     }
 
     private void handleMoodRecommendation(String mood) {
-        String msg = "";
-        String workoutName = "";
+        String msg = ""; String workoutName = "";
         switch (mood) {
-            case "Happy":
-                msg = "Great! Let’s keep your energy going 💪";
-                workoutName = "Morning Stretch";
-                suggestedWorkout = new Workout("Morning Stretch", "Morning", "Full body activation.", 5, "Beginner", "1. Reach arms overhead\n2. Stretch left and right", "Increases blood flow", "🌅");
-                break;
-            case "Focused":
-                msg = "Take a short break to stay sharp 👀";
-                workoutName = "Eye Care Routine";
-                suggestedWorkout = new Workout("Eye Care Routine", "Eye Care", "Reduce eye strain.", 2, "Easy", "1. Close eyes 10s\n2. Look left/right", "Vision health", "👁️");
-                break;
-            case "Tired":
-                msg = "Let’s recharge your body ⚡";
-                workoutName = "Deep Breathing";
-                suggestedWorkout = new Workout("Deep Breathing", "Stress Relief", "Relax body.", 5, "Beginner", "1. Inhale 4s\n2. Hold 4s\n3. Exhale 6s", "Mental calm", "🌬️");
-                break;
-            case "Stressed":
-                msg = "Time to relax and breathe 🧘";
-                workoutName = "Box Breathing";
-                suggestedWorkout = new Workout("Box Breathing", "Stress Relief", "Calm mind.", 2, "Easy", "1. Inhale 4s\n2. Hold 4s\n3. Exhale 4s", "Anxiety relief", "📦");
-                break;
+            case "Happy": msg = "Great! Let's keep your energy going 💪"; workoutName = "Morning Stretch";
+                suggestedWorkout = new Workout("Morning Stretch", "Morning", "Full body activation.", 5, "Beginner", "1. Reach arms overhead\n2. Stretch left and right", "Increases blood flow", "🌅"); break;
+            case "Focused": msg = "Take a short break to stay sharp 👀"; workoutName = "Eye Care Routine";
+                suggestedWorkout = new Workout("Eye Care Routine", "Eye Care", "Reduce eye strain.", 2, "Easy", "1. Close eyes 10s\n2. Look left/right", "Vision health", "👁️"); break;
+            case "Tired": msg = "Let's recharge your body ⚡"; workoutName = "Deep Breathing";
+                suggestedWorkout = new Workout("Deep Breathing", "Stress Relief", "Relax body.", 5, "Beginner", "1. Inhale 4s\n2. Hold 4s\n3. Exhale 6s", "Mental calm", "🌬️"); break;
+            case "Stressed": msg = "Time to relax and breathe 🧘"; workoutName = "Box Breathing";
+                suggestedWorkout = new Workout("Box Breathing", "Stress Relief", "Calm mind.", 2, "Easy", "1. Inhale 4s\n2. Hold 4s\n3. Exhale 4s", "Anxiety relief", "📦"); break;
         }
         Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
         if (tvSuggestedWorkoutName != null) tvSuggestedWorkoutName.setText(workoutName);
-        findViewById(R.id.main).performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
     }
 
     private void setCardClickWithAnimation(View card, String type) {
@@ -181,8 +164,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void updateGreeting() {
-        Calendar c = Calendar.getInstance();
-        int hour = c.get(Calendar.HOUR_OF_DAY);
+        Calendar c = Calendar.getInstance(); int hour = c.get(Calendar.HOUR_OF_DAY);
         String greeting = (hour < 12) ? "Good Morning" : (hour < 17) ? "Good Afternoon" : "Good Evening";
         androidx.appcompat.widget.Toolbar toolbar = findViewById(R.id.toolbar);
         if (toolbar != null) toolbar.setTitle(greeting + ", " + currentUsername);
@@ -190,8 +172,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void showMoodEffect(String mood) {
         if (moodEffectOverlay == null) return;
-        moodEffectOverlay.removeAllViews();
-        moodEffectOverlay.setVisibility(View.VISIBLE);
+        moodEffectOverlay.removeAllViews(); moodEffectOverlay.setVisibility(View.VISIBLE);
         switch (mood) {
             case "Tired": for (int i = 0; i < 30; i++) createDrop(Color.parseColor("#4FC3F7"), false); break;
             case "Happy": for (int i = 0; i < 30; i++) createDrop(Color.parseColor("#FFEB3B"), true); break;
@@ -199,12 +180,10 @@ public class MainActivity extends AppCompatActivity {
                 View ring = new View(this); ring.setBackgroundResource(R.drawable.rounded_top_background);
                 ring.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.primary));
                 moodEffectOverlay.addView(ring, new FrameLayout.LayoutParams(200, 200, Gravity.CENTER));
-                ring.animate().scaleX(12f).scaleY(12f).alpha(0f).setDuration(1000).start();
-                break;
+                ring.animate().scaleX(12f).scaleY(12f).alpha(0f).setDuration(1000).start(); break;
             case "Stressed":
                 moodEffectOverlay.setBackgroundColor(Color.parseColor("#33FF0000"));
-                moodEffectOverlay.postDelayed(() -> { moodEffectOverlay.setBackgroundColor(Color.TRANSPARENT); moodEffectOverlay.setVisibility(View.GONE); }, 400);
-                return;
+                moodEffectOverlay.postDelayed(() -> { moodEffectOverlay.setBackgroundColor(Color.TRANSPARENT); moodEffectOverlay.setVisibility(View.GONE); }, 400); return;
         }
         moodEffectOverlay.postDelayed(() -> { moodEffectOverlay.setVisibility(View.GONE); moodEffectOverlay.removeAllViews(); }, 2500);
     }
@@ -247,13 +226,19 @@ public class MainActivity extends AppCompatActivity {
         if (tvBreakCount != null) tvBreakCount.setText(b + " / " + breakGoal);
         if (tvStretchCount != null) tvStretchCount.setText(s + " / " + stretchGoal);
         if (tvWorkoutCount != null) tvWorkoutCount.setText(wk + " / " + workoutGoal);
-        int completed = Math.min(w, waterGoal) + Math.min(b, breakGoal) + Math.min(s, stretchGoal) + Math.min(wk, workoutGoal);
+        
         int totalGoals = waterGoal + breakGoal + stretchGoal + workoutGoal;
+        int completed = Math.min(w, waterGoal) + Math.min(b, breakGoal) + Math.min(s, stretchGoal) + Math.min(wk, workoutGoal);
         int percent = (totalGoals > 0) ? (completed * 100 / totalGoals) : 0;
         
         if (mainProgressBar != null) mainProgressBar.setProgress(percent);
         if (tvGoalProgress != null) tvGoalProgress.setText(percent + "%");
         if (tvProgressPercent != null) tvProgressPercent.setText(percent + "% Daily Goal Completed");
+        
+        if (percent >= 100 && !goalCelebratedToday) {
+            goalCelebratedToday = true; showMoodEffect("Happy");
+            Toast.makeText(this, "🏆 ALL GOALS COMPLETED!", Toast.LENGTH_LONG).show();
+        }
 
         int streak = dbHelper.getDailyStreak();
         if (tvStreakCount != null) tvStreakCount.setText(streak + " Days");

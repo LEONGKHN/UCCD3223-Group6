@@ -40,6 +40,8 @@
             android:parentActivityName=".MainActivity" />
         <activity android:name=".activities.WorkoutDetailActivity"
             android:parentActivityName=".activities.WorkoutActivity" />
+        <activity android:name=".activities.AIChatActivity"
+            android:parentActivityName=".MainActivity" />
 
         <receiver android:name=".receivers.ReminderReceiver"
             android:exported="false" />
