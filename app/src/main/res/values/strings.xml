@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Health Tracker</string>
+    <string name="app_name">Smart Health Tracker</string>
     <string name="daily_inspiration">Daily Inspiration</string>
     <string name="loading_tip">Loading your daily wellness tip...</string>
     <string name="log_activity">Log Your Activity</string>
